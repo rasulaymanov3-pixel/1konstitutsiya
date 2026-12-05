@@ -1,0 +1,5 @@
+/* KONSTITUTSIYA 2026 — BY AYMANOV: офлайн-кэш */
+var C="konst2026-v1",F=["./", "index.html", "style.css", "script.js", "manifest.json", "assets/fonts/LiberationSerif-Bold.ttf", "assets/fonts/LiberationSerif-Regular.ttf", "assets/fonts/Lora-Variable.ttf", "assets/icon-192.png", "assets/icon-512.png", "assets/images/1992.jpg", "assets/images/Nukus.jpg", "assets/images/arxiv1992.jpg", "assets/images/flag.jpg", "assets/images/gerb.png", "assets/images/konstitutciya.webp", "assets/images/medicina.jpg", "assets/images/molodej.jpg", "assets/images/oliymajlis.jpg", "assets/images/registan.jpg", "assets/images/semya.jpg", "assets/images/sportsmeni.jpg", "assets/images/sud.jpg", "assets/images/tashkent.jpg", "assets/images/ucheniki.jpg", "assets/images/vibori.jpg"];
+self.addEventListener("install",function(e){e.waitUntil(caches.open(C).then(function(c){return c.addAll(F)}).then(function(){return self.skipWaiting()}))});
+self.addEventListener("activate",function(e){e.waitUntil(self.clients.claim())});
+self.addEventListener("fetch",function(e){e.respondWith(caches.match(e.request,{ignoreSearch:true}).then(function(r){return r||fetch(e.request)}))});
